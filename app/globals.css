@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #050509;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #050509;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.breathing-bg {
+  position: absolute;
+  inset: -18%;
+  background:
+    radial-gradient(circle at 24% 28%, rgba(60, 179, 135, 0.26), transparent 31%),
+    radial-gradient(circle at 78% 18%, rgba(91, 80, 190, 0.22), transparent 29%),
+    radial-gradient(circle at 58% 82%, rgba(211, 106, 88, 0.16), transparent 34%),
+    linear-gradient(145deg, #030306 0%, #090914 50%, #020205 100%);
+  filter: saturate(115%);
+  transform-origin: center;
+  animation: breathe 14s ease-in-out infinite;
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle, black, transparent 78%);
+}
+
+.floating-word {
+  left: var(--x);
+  top: var(--y);
+  animation: drift var(--duration) ease-in-out var(--delay) infinite alternate;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.82;
+  }
+
+  50% {
+    transform: scale(1.08) rotate(1.5deg);
+    opacity: 1;
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(-12px, 8px, 0) rotate(-2deg);
+    opacity: 0.38;
+  }
+
+  50% {
+    opacity: 0.86;
+  }
+
+  100% {
+    transform: translate3d(18px, -24px, 0) rotate(3deg);
+    opacity: 0.56;
+  }
+}
